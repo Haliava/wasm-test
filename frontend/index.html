@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WASM TEST</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 80%;
+      width: 100%;
+    }
+
+    body {
+      background-color: #77acdc;
+      font-family: sans-serif;
+    }
+
+    input {
+      box-sizing: border-box;
+      font-size: 40px;
+      background-color: #ffe0c9;
+      background-image: url("public/canny.png");
+      background-size: cover;
+      max-height: 250px;
+      color: #77acdc;
+      text-indent: calc(47.5% / 2);
+    }
+
+    input::placeholder { 
+      color: #77acdc;
+    }
+
+    .container {
+      display: grid;
+      height: 100vh;
+    }
+
+    .container button {
+      transition: all .5s ease-in-out;
+      background-color: #ffe0c9;
+      flex: 1;
+      font-size: 40px;
+      color: #77acdc;
+      background-image: url("public/canny.png");
+      background-size: cover;
+      filter: grayscale(0%);
+    }
+
+    .container button:hover {
+      background-image: url("public/uncanny.png");
+      filter: grayscale(100%);
+    }
+
+    .container button:active {
+      background-image: url("public/uncanny.png");
+      filter: opacity(0.75) invert(75%);
+    }
+
+    .result-container {
+      grid-column: 1/-1;
+    }
+
+    @media (min-width: 320px) {
+      .container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        padding: 1vw;
+        grid-gap: 2vh;
+      }
+
+      input, button {
+        max-width: calc(100% - 2vw);
+      }
+    }
+
+    @media (min-width: 750px) {
+      .container {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr 1fr;
+        grid-gap: 5vh;
+        padding: 5vw;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <input id="a-input" type="text" placeholder="это инпут" />
+    <input id="b-input" type="text" placeholder="это инпут" />
+    <button id="sum-button">
+      найти сумму
+    </button>
+    <button id="concatanate-button">
+      сконкатенировать
+    </button>
+    <h2 class="result-container">результат: <span id="result">...</span></h2>
+  </div>
+
+  <script>
+    var Module = {};
+  </script>
+  <script src="main.js"></script>
+  <script src="../compiled-lib/test-functions.js"></script>
+</body>
+</html>
